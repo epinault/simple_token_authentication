@@ -13,6 +13,7 @@ defmodule SimpleTokenAuthentication.Mixfile do
       build_embedded: Mix.env() == :prod,
       start_permanent: Mix.env() == :prod,
       deps: deps(),
+      hex: hex(),
       dialyzer: [
         plt_add_apps: [:mix]
       ],
@@ -40,6 +41,13 @@ defmodule SimpleTokenAuthentication.Mixfile do
       {:plug, ">= 1.3.0"},
       {:telemetry, "~> 0.4 or ~> 1.0"}
     ]
+  end
+
+  # Ignore Hex releases younger than 7 days when resolving dependencies
+  # (supply-chain hardening, needs Hex >= 2.6.0). Escape hatch for urgent
+  # fixes: HEX_COOLDOWN=0d mix deps.update <pkg>
+  defp hex do
+    [cooldown: "7d"]
   end
 
   defp aliases do

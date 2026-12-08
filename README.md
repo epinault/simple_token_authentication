@@ -271,6 +271,16 @@ If a realm ends up with no tokens at all, a warning is logged once and every req
 - Service can be identified in the conn.assigns[:simple_token_auth_service]. Will be the name of the service or :global when matching the token key
 - Pass `services: [...]` to a plug call to accept only some of the realm's services on that route
 
+## Development: dependency cooldown
+
+This repository sets a 7-day Hex dependency cooldown (`hex: [cooldown: "7d"]` in `mix.exs`, Hex >= 2.6.0): when resolving dependencies (`mix deps.get` without a lock entry, `mix deps.update`), Hex ignores releases published less than 7 days ago. Installs from the existing `mix.lock` are not affected, and the cooldown is lifted automatically for a locked release with a security advisory. Dependabot uses the same 7-day cooldown. This only affects development of this library, not projects that depend on it.
+
+To pull in an urgent fix before the cooldown has elapsed:
+
+```sh
+HEX_COOLDOWN=0d mix deps.update <pkg>
+```
+
 ## Copyright and License
 
 Copyright (c) 2016 Podium
