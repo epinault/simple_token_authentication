@@ -34,6 +34,7 @@ defmodule SimpleTokenAuthentication.Mixfile do
   defp deps do
     [
       {:credo, "~> 1.6", only: [:dev, :test]},
+      {:mix_audit, "~> 2.1", only: [:dev, :test], runtime: false},
       {:dialyxir, "~> 1.4", only: :dev, runtime: false},
       {:ex_doc, "~> 0.28", only: :dev, runtime: false},
       {:plug, ">= 1.3.0"},

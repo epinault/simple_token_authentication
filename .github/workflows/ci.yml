@@ -151,3 +151,17 @@ jobs:
       - run: mix deps.get
 
       - run: mix format --check-formatted
+
+  # Fails on dependencies with a known security advisory (mix_audit and Hex)
+  # or that are retired on Hex.
+  audit:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: erlef/setup-beam@v1
+        with:
+          elixir-version: "1.20.5"
+          otp-version: "29.1.2"
+      - run: mix deps.get
+      - run: mix deps.audit
+      - run: mix hex.audit
